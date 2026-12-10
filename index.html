@@ -20,17 +20,12 @@
         .font-digital { font-family: 'Chakra Petch', 'Noto Sans TC', monospace; font-variant-numeric: tabular-nums; }
         .arcade-btn {
             transition: transform 0.1s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.3);
             cursor: pointer;
         }
-        .arcade-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
-        .game-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .game-card.is-ready:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 35px rgba(52, 211, 153, 0.22);
-        }
+        .arcade-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.6); }
+        .game-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+        .game-card.is-ready:hover { transform: translateY(-4px); box-shadow: 0 14px 35px rgba(52,211,153,0.22); }
         .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: #0c0817; border-radius: 999px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #6d28d9; border-radius: 999px; }
@@ -38,25 +33,20 @@
 </head>
 <body class="flex flex-col">
 
-    <!-- 浮動提示 -->
     <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center w-max max-w-[92vw]"></div>
 
-    <!-- 1. 未登入：登入 / 註冊畫面 -->
+    <!-- 登入 / 註冊畫面 -->
     <div id="auth-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#06040d]/95 backdrop-blur-md">
         <div class="bg-[#130e24] border-2 border-purple-500/80 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
             <div class="text-center mb-5">
                 <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-emerald-500 text-3xl shadow-lg mb-2">🎮</div>
-                <h1 class="text-2xl font-black bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300 bg-clip-text text-transparent">
-                    五行遊藝城
-                </h1>
-                <p class="text-xs text-purple-300/80 mt-1">登入帳號即可暢玩所有小遊戲並自動同步雲端資產</p>
+                <h1 class="text-2xl font-black bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300 bg-clip-text text-transparent">五行遊藝城</h1>
+                <p class="text-xs text-purple-300/80 mt-1">登入帳號即可暢玩所有小遊戲並自動同步雲端紀錄</p>
             </div>
-
             <div class="grid grid-cols-2 gap-1.5 bg-[#0a0714] p-1 rounded-xl border border-purple-900/70 mb-4">
                 <button id="tab-login" type="button" class="py-1.5 rounded-lg text-xs font-black bg-purple-700 text-white">登入帳號</button>
                 <button id="tab-register" type="button" class="py-1.5 rounded-lg text-xs font-bold text-purple-300">註冊新帳號</button>
             </div>
-
             <form id="auth-form" class="space-y-3 text-xs">
                 <div id="field-display-name" class="hidden">
                     <label class="block text-purple-200 font-bold mb-1">玩家名稱（顯示於排行榜）</label>
@@ -70,72 +60,55 @@
                     <label class="block text-purple-200 font-bold mb-1">密碼（至少 6 碼）</label>
                     <input id="auth-password" type="password" required minlength="6" placeholder="請輸入密碼" class="w-full bg-[#0d0919] border border-purple-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-400">
                 </div>
-
                 <div id="auth-error" class="hidden text-red-400 bg-red-950/60 border border-red-500/50 rounded-lg px-2.5 py-1.5 text-[11px]"></div>
-
-                <button id="auth-submit-btn" type="submit" class="arcade-btn w-full py-2.5 rounded-xl font-black text-sm bg-gradient-to-r from-purple-600 to-emerald-600 text-white border border-emerald-400/60">
-                    立即登入進入大廳
-                </button>
+                <button id="auth-submit-btn" type="submit" class="arcade-btn w-full py-2.5 rounded-xl font-black text-sm bg-gradient-to-r from-purple-600 to-emerald-600 text-white border border-emerald-400/60">立即登入進入大廳</button>
             </form>
         </div>
     </div>
 
-    <!-- 2. 已登入：遊戲大廳主畫面 -->
+    <!-- 已登入大廳主畫面 -->
     <div id="lobby-screen" class="hidden flex-1 flex flex-col">
-        <!-- 頂部導覽列 -->
         <header class="sticky top-0 z-30 bg-[#0e0a1a]/90 backdrop-blur-md border-b border-purple-800/70">
             <div class="max-w-5xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="text-2xl">🎮</span>
                     <div class="min-w-0">
-                        <h1 class="text-sm sm:text-lg font-black bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300 bg-clip-text text-transparent truncate">
-                            五行遊藝城
-                        </h1>
-                        <div class="hidden sm:block text-[10px] text-purple-300/75">所有小遊戲共用錢包與雲端戰績</div>
+                        <h1 class="text-sm sm:text-lg font-black bg-gradient-to-r from-amber-300 via-emerald-300 to-sky-300 bg-clip-text text-transparent truncate">五行遊藝城</h1>
+                        <div class="hidden sm:block text-[10px] text-purple-300/75">所有小遊戲共用錢包・各自擁有專屬排行榜</div>
                     </div>
                 </div>
-
-                <!-- 右上角排行榜與帳號主控台 -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <button id="btn-open-leaderboard" type="button" class="arcade-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-b from-amber-500 to-orange-700 text-white border border-amber-300/70 flex items-center gap-1">
-                        <span>🏆</span><span class="hidden sm:inline">排行榜</span>
+                        <span>🏆</span><span class="hidden sm:inline">各遊戲排行</span>
                     </button>
                     <button id="btn-open-console" type="button" class="arcade-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1f1638] hover:bg-[#2a1d4d] text-emerald-300 border border-emerald-400/50 flex items-center gap-1.5 max-w-[140px]">
-                        <span>👤</span>
-                        <span id="topbar-username" class="truncate">玩家</span>
+                        <span>👤</span><span id="topbar-username" class="truncate">玩家</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- 大廳主要內容 -->
         <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-8 flex flex-col gap-6">
-            <!-- 玩家資產摘要條 -->
             <section class="grid grid-cols-3 gap-2 sm:gap-4">
                 <div class="bg-[#120d22]/95 border border-purple-800/70 rounded-2xl p-3 sm:p-4 text-center">
-                    <div class="text-[11px] text-purple-300/80 font-bold">錢包餘額</div>
+                    <div class="text-[11px] text-purple-300/80 font-bold">共用錢包餘額</div>
                     <div id="lobby-wallet" class="font-digital text-base sm:text-2xl font-black text-slate-100 mt-1">$--</div>
                 </div>
                 <div class="bg-[#120d22]/95 border border-purple-800/70 rounded-2xl p-3 sm:p-4 text-center">
-                    <div class="text-[11px] text-purple-300/80 font-bold">估算總資產</div>
-                    <div id="lobby-assets" class="font-digital text-base sm:text-2xl font-black text-amber-300 mt-1">$--</div>
+                    <div class="text-[11px] text-purple-300/80 font-bold">柏青哥賺錢比例</div>
+                    <div id="lobby-rate" class="font-digital text-base sm:text-2xl font-black text-emerald-400 mt-1">--%</div>
                 </div>
                 <div class="bg-[#120d22]/95 border border-purple-800/70 rounded-2xl p-3 sm:p-4 text-center">
-                    <div class="text-[11px] text-purple-300/80 font-bold">目前賺錢比例</div>
-                    <div id="lobby-rate" class="font-digital text-base sm:text-2xl font-black text-emerald-400 mt-1">--%</div>
+                    <div class="text-[11px] text-purple-300/80 font-bold">戰機最高通關</div>
+                    <div id="lobby-thunder-best" class="font-digital text-xs sm:text-lg font-black text-cyan-300 mt-1.5">尚無紀錄</div>
                 </div>
             </section>
 
-            <!-- 小遊戲選擇區 -->
             <section>
                 <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                        <span>🕹️</span><span>選擇小遊戲</span>
-                    </h2>
+                    <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2"><span>🕹️</span><span>選擇小遊戲</span></h2>
                     <span class="text-xs text-purple-300/80">點擊遊戲圖示立即開始</span>
                 </div>
-
-                <!-- 遊戲圖示網格（由下方 GAMES 清單自動渲染） -->
                 <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
             </section>
         </main>
@@ -166,30 +139,30 @@
                         <button id="btn-save-pass" type="button" class="arcade-btn px-3 py-1.5 rounded-lg font-bold bg-cyan-600 text-white">更新</button>
                     </div>
                 </div>
-                <button id="btn-logout" type="button" class="arcade-btn w-full py-2.5 rounded-xl font-bold bg-gradient-to-b from-rose-600 to-red-800 text-white border border-rose-400/60">
-                    🚪 登出帳號
-                </button>
+                <button id="btn-logout" type="button" class="arcade-btn w-full py-2.5 rounded-xl font-bold bg-gradient-to-b from-rose-600 to-red-800 text-white border border-rose-400/60">🚪 登出帳號</button>
             </div>
         </div>
     </div>
 
-    <!-- 賺錢比例排行榜 Modal -->
+    <!-- 分遊戲專屬排行榜 Modal -->
     <div id="leaderboard-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-[#130e24] border-2 border-amber-400/80 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl text-slate-100 overflow-hidden">
             <div class="p-4 border-b border-purple-800/70 bg-[#181130] flex items-center justify-between">
                 <div>
-                    <h2 class="text-base sm:text-lg font-black text-amber-300">🏆 賺錢比例排行榜</h2>
-                    <p class="text-[11px] text-purple-300/80">依總資產相對初始本金（$30,000）的獲利百分比排序</p>
+                    <h2 id="lb-title" class="text-base sm:text-lg font-black text-amber-300">🏆 各遊戲專屬排行榜</h2>
+                    <p id="lb-subtitle" class="text-[11px] text-purple-300/80">柏青哥依賺錢比例・戰機依最高通關難度與波次</p>
                 </div>
                 <button id="close-leaderboard" type="button" class="w-8 h-8 rounded-full bg-purple-950 hover:bg-purple-800 text-purple-200 font-bold">✕</button>
             </div>
-            <div id="leaderboard-list" class="p-3 overflow-y-auto custom-scroll space-y-2 text-xs">
-                <div class="text-center py-8 text-purple-300">載入排行榜中...</div>
+            <div class="px-3 pt-3 bg-[#110c20]">
+                <div class="grid grid-cols-2 gap-1.5 bg-[#090612] p-1 rounded-xl border border-purple-900/70">
+                    <button id="lb-tab-pachinko" type="button" class="py-1.5 rounded-lg text-xs font-black bg-purple-700 text-white">🔮 柏青哥（賺錢比例）</button>
+                    <button id="lb-tab-thunder" type="button" class="py-1.5 rounded-lg text-xs font-bold text-purple-300">✈️ 雷霆戰機（難度＋波次）</button>
+                </div>
             </div>
+            <div id="leaderboard-list" class="p-3 overflow-y-auto custom-scroll space-y-2 text-xs"></div>
             <div class="p-3 border-t border-purple-800/70 bg-[#181130] flex justify-end">
-                <button id="btn-refresh-lb" type="button" class="arcade-btn px-4 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white border border-purple-400/60">
-                    🔄 重新整理排行
-                </button>
+                <button id="btn-refresh-lb" type="button" class="arcade-btn px-4 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white border border-purple-400/60">🔄 重新整理排行</button>
             </div>
         </div>
     </div>
@@ -198,89 +171,56 @@
     <script src="config.js"></script>
     <script>
         (function () {
-            // ================= 1. 遊戲清單（未來加新遊戲只要在這裡多加一筆！） =================
+            const TIER_LABELS = {
+                1: { name: '初級空域', badge: 'bg-emerald-950 text-emerald-300 border-emerald-500/60' },
+                2: { name: '菁英戰區', badge: 'bg-cyan-950 text-cyan-300 border-cyan-500/60' },
+                3: { name: '終極虛空', badge: 'bg-rose-950 text-rose-300 border-rose-500/60' }
+            };
+
             const GAMES = [
                 {
-                    id: 'pachinko',
-                    title: '五行覺醒：元素之陣',
-                    tag: '柏青哥',
-                    icon: '🔮',
+                    id: 'pachinko', title: '五行覺醒：元素之陣', tag: '柏青哥', icon: '🔮',
                     desc: '左打蓄能、右打爆發連莊！體驗五行物理彈珠盤。',
-                    url: 'pachinko.html',
-                    iconBg: 'from-purple-600 via-emerald-500 to-amber-400',
-                    ready: true
+                    url: 'pachinko.html', iconBg: 'from-purple-600 via-emerald-500 to-amber-400', ready: true
                 },
                 {
-                    id: 'thunder',
-                    title: '雷霆戰機：星穹覺醒',
-                    tag: '彈幕射擊',
-                    icon: '✈️',
-                    desc: '閃避彈幕、五段火力進化，擊破星艦魔王帶走巨額懸賞！',
-                    url: 'thunder.html',
-                    iconBg: 'from-cyan-500 via-blue-600 to-indigo-700',
-                    ready: true
+                    id: 'thunder', title: '雷霆戰機：星穹覺醒', tag: '彈幕射擊', icon: '✈️',
+                    desc: '閃避彈幕、五段武裝進化，深入多波空域挑戰魔王！',
+                    url: 'thunder.html', iconBg: 'from-cyan-500 via-blue-600 to-indigo-700', ready: true
                 },
                 {
-                    id: 'coming-1',
-                    title: '更多小遊戲開發中',
-                    tag: '敬請期待',
-                    icon: '🃏',
-                    desc: '共用同一個錢包餘額與排行榜，新遊戲即將上線！',
-                    url: '#',
-                    iconBg: 'from-slate-700 to-purple-900',
-                    ready: false
+                    id: 'coming-1', title: '更多小遊戲開發中', tag: '敬請期待', icon: '🃏',
+                    desc: '共用同一個錢包餘額，新遊戲與專屬榜單即將上線！',
+                    url: '#', iconBg: 'from-slate-700 to-purple-900', ready: false
                 }
             ];
 
-            let currentUser = null;
-            let currentProfile = null;
-            let loadingProfile = false;
+            let currentUser = null, loadingProfile = false, activeLbTab = 'pachinko';
 
             function showToast(msg, type = 'info') {
-                const c = document.getElementById('toast-container');
-                const el = document.createElement('div');
-                const cls = {
-                    info: 'bg-[#171029]/95 border-purple-400/80 text-purple-100',
-                    jade: 'bg-[#0e221b]/95 border-emerald-400 text-emerald-100',
-                    warn: 'bg-red-950/95 border-red-500 text-red-100'
-                }[type] || 'bg-[#171029]/95 border-purple-400/80 text-purple-100';
+                const c = document.getElementById('toast-container'), el = document.createElement('div');
+                const cls = { info: 'bg-[#171029]/95 border-purple-400/80 text-purple-100', jade: 'bg-[#0e221b]/95 border-emerald-400 text-emerald-100', warn: 'bg-red-950/95 border-red-500 text-red-100' }[type];
                 el.className = `px-4 py-2 rounded-full border shadow-xl text-xs font-bold backdrop-blur ${cls}`;
-                el.textContent = msg;
-                c.appendChild(el);
+                el.textContent = msg; c.appendChild(el);
                 setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2300);
             }
-
-            function escapeHtml(str) {
-                return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-            }
+            const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
             function renderGames() {
-                const grid = document.getElementById('games-grid');
-                grid.innerHTML = GAMES.map(g => {
-                    if (g.ready) {
-                        return `
-                        <a href="${g.url}" class="game-card is-ready group bg-[#130e24]/95 border-2 border-emerald-400/50 hover:border-amber-300 rounded-2xl p-4 flex flex-col items-center text-center shadow-xl">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${g.iconBg} flex items-center justify-center text-4xl sm:text-5xl shadow-lg mb-3 group-hover:scale-105 transition-transform">
-                                ${g.icon}
-                            </div>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-1.5">${g.tag}</span>
-                            <h3 class="text-sm sm:text-base font-black text-white leading-snug">${g.title}</h3>
-                            <p class="text-[11px] text-purple-300/80 mt-1 line-clamp-2">${g.desc}</p>
-                            <div class="mt-3 w-full py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-emerald-600 text-white">
-                                立即遊玩 ▶
-                            </div>
-                        </a>`;
-                    }
-                    return `
+                document.getElementById('games-grid').innerHTML = GAMES.map(g => g.ready ? `
+                    <a href="${g.url}" class="game-card is-ready group bg-[#130e24]/95 border-2 border-emerald-400/50 hover:border-amber-300 rounded-2xl p-4 flex flex-col items-center text-center shadow-xl">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${g.iconBg} flex items-center justify-center text-4xl sm:text-5xl shadow-lg mb-3 group-hover:scale-105 transition-transform">${g.icon}</div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-1.5">${g.tag}</span>
+                        <h3 class="text-sm sm:text-base font-black text-white leading-snug">${g.title}</h3>
+                        <p class="text-[11px] text-purple-300/80 mt-1 line-clamp-2">${g.desc}</p>
+                        <div class="mt-3 w-full py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-emerald-600 text-white">立即遊玩 ▶</div>
+                    </a>` : `
                     <div class="game-card bg-[#100b1d]/70 border border-purple-900/60 rounded-2xl p-4 flex flex-col items-center text-center opacity-70">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${g.iconBg} flex items-center justify-center text-4xl sm:text-5xl mb-3 grayscale">
-                            ${g.icon}
-                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${g.iconBg} flex items-center justify-center text-4xl sm:text-5xl mb-3 grayscale">${g.icon}</div>
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-800 mb-1.5">${g.tag}</span>
                         <h3 class="text-sm sm:text-base font-bold text-slate-300 leading-snug">${g.title}</h3>
                         <p class="text-[11px] text-purple-300/60 mt-1">${g.desc}</p>
-                    </div>`;
-                }).join('');
+                    </div>`).join('');
             }
 
             async function ensureAndLoadProfile(user) {
@@ -289,194 +229,177 @@
                 try {
                     let { data, error } = await window.sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
                     if (error) throw error;
-
                     if (!data) {
                         const defaultName = user.user_metadata?.display_name || user.email.split('@')[0];
-                        const { data: inserted, error: insErr } = await window.sb.from('profiles').insert({
-                            id: user.id,
-                            display_name: defaultName,
-                            wallet_money: 29000,
-                            invested_money: 1000,
-                            balls: 250,
-                            total_rented_balls: 250,
-                            spins: 0,
-                            jackpots: 0,
-                            max_balls: 250,
-                            profit_rate: -0.36
+                        const { data: ins, error: insErr } = await window.sb.from('profiles').insert({
+                            id: user.id, display_name: defaultName, wallet_money: 29000, invested_money: 1000,
+                            balls: 250, total_rented_balls: 250, spins: 0, jackpots: 0, max_balls: 250,
+                            profit_rate: -0.36, thunder_best_tier: 0, thunder_best_wave: 0
                         }).select().single();
                         if (insErr) throw insErr;
-                        data = inserted;
+                        data = ins;
                     }
-
-                    currentProfile = data;
-                    const estAssets = Math.floor(data.wallet_money + data.balls * 4 * 0.8928);
                     const rateNum = Number(data.profit_rate || 0);
-
                     document.getElementById('topbar-username').textContent = data.display_name;
                     document.getElementById('console-email').textContent = user.email;
                     document.getElementById('console-new-name').value = data.display_name;
                     document.getElementById('lobby-wallet').textContent = `$${data.wallet_money.toLocaleString()}`;
-                    document.getElementById('lobby-assets').textContent = `$${estAssets.toLocaleString()}`;
 
                     const rateEl = document.getElementById('lobby-rate');
                     rateEl.textContent = `${rateNum >= 0 ? '+' : ''}${rateNum.toFixed(2)}%`;
                     rateEl.className = `font-digital text-base sm:text-2xl font-black mt-1 ${rateNum >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+
+                    const bestEl = document.getElementById('lobby-thunder-best');
+                    if (data.thunder_best_tier > 0 && TIER_LABELS[data.thunder_best_tier]) {
+                        bestEl.textContent = `${TIER_LABELS[data.thunder_best_tier].name} 第${data.thunder_best_wave}波`;
+                    } else {
+                        bestEl.textContent = '尚無通關';
+                    }
                 } catch (err) {
-                    console.error('載入玩家資料失敗:', err);
-                    showToast('讀取玩家資料失敗，請重新整理', 'warn');
-                } finally {
-                    loadingProfile = false;
-                }
+                    console.error(err); showToast('讀取玩家資料失敗，請重新整理', 'warn');
+                } finally { loadingProfile = false; }
             }
 
             async function loadLeaderboard() {
                 const listEl = document.getElementById('leaderboard-list');
                 listEl.innerHTML = '<div class="text-center py-8 text-purple-300">讀取最新排行中...</div>';
-                const { data, error } = await window.sb
-                    .from('profiles')
-                    .select('id, display_name, profit_rate, wallet_money, balls, jackpots')
-                    .order('profit_rate', { ascending: false })
-                    .limit(20);
 
-                if (error || !data) {
-                    listEl.innerHTML = '<div class="text-center py-8 text-red-400">無法載入排行榜</div>';
-                    return;
-                }
-                listEl.innerHTML = data.map((row, idx) => {
-                    const rank = idx + 1;
-                    const isMe = currentUser && row.id === currentUser.id;
-                    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
-                    const rateNum = Number(row.profit_rate || 0);
-                    const estAssets = Math.floor(row.wallet_money + row.balls * 4 * 0.8928);
-                    return `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl border ${isMe ? 'bg-purple-900/50 border-emerald-400' : 'bg-[#0d0919] border-purple-900/70'}">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="font-digital font-black text-sm w-7 text-center shrink-0">${medal}</span>
-                            <div class="min-w-0">
-                                <div class="font-bold text-slate-100 truncate">${escapeHtml(row.display_name)} ${isMe ? '<span class="text-[10px] text-emerald-300">(你)</span>' : ''}</div>
-                                <div class="text-[10px] text-purple-300/80 font-digital">估算總資產 $${estAssets.toLocaleString()}・大獎 ${row.jackpots} 次</div>
+                if (activeLbTab === 'pachinko') {
+                    document.getElementById('lb-subtitle').textContent = '柏青哥指標：總資產相對初始本金（$30,000）的賺錢比例';
+                    const { data, error } = await window.sb.from('profiles')
+                        .select('id, display_name, profit_rate, wallet_money, balls, jackpots')
+                        .order('profit_rate', { ascending: false }).limit(20);
+                    if (error || !data) { listEl.innerHTML = '<div class="text-center py-8 text-red-400">無法載入排行榜</div>'; return; }
+                    listEl.innerHTML = data.map((row, idx) => {
+                        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                        const isMe = currentUser && row.id === currentUser.id;
+                        const rate = Number(row.profit_rate || 0);
+                        const assets = Math.floor(row.wallet_money + row.balls * 4 * 0.8928);
+                        return `<div class="flex items-center justify-between p-2.5 rounded-xl border ${isMe ? 'bg-purple-900/50 border-emerald-400' : 'bg-[#0d0919] border-purple-900/70'}">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="font-digital font-black text-sm w-7 text-center shrink-0">${medal}</span>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-100 truncate">${escapeHtml(row.display_name)} ${isMe ? '<span class="text-[10px] text-emerald-300">(你)</span>' : ''}</div>
+                                    <div class="text-[10px] text-purple-300/80 font-digital">估算資產 $${assets.toLocaleString()}・大獎 ${row.jackpots} 次</div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="font-digital font-black text-sm shrink-0 ${rateNum >= 0 ? 'text-emerald-400' : 'text-red-400'}">
-                            ${rateNum >= 0 ? '+' : ''}${rateNum.toFixed(2)}%
-                        </div>
-                    </div>`;
-                }).join('');
+                            <div class="font-digital font-black text-sm shrink-0 ${rate >= 0 ? 'text-emerald-400' : 'text-red-400'}">${rate >= 0 ? '+' : ''}${rate.toFixed(2)}%</div>
+                        </div>`;
+                    }).join('');
+                } else {
+                    document.getElementById('lb-subtitle').textContent = '雷霆戰機指標：先比最高通關難度（終極＞菁英＞初級），再比通關波次';
+                    const { data, error } = await window.sb.from('profiles')
+                        .select('id, display_name, thunder_best_tier, thunder_best_wave')
+                        .gt('thunder_best_tier', 0)
+                        .order('thunder_best_tier', { ascending: false })
+                        .order('thunder_best_wave', { ascending: false })
+                        .limit(20);
+                    if (error || !data) { listEl.innerHTML = '<div class="text-center py-8 text-red-400">無法載入排行榜</div>'; return; }
+                    if (!data.length) { listEl.innerHTML = '<div class="text-center py-8 text-cyan-300/80">尚無通關紀錄！擊破第 1 波魔王即可成為榜首！</div>'; return; }
+                    listEl.innerHTML = data.map((row, idx) => {
+                        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                        const isMe = currentUser && row.id === currentUser.id;
+                        const tInfo = TIER_LABELS[row.thunder_best_tier] || TIER_LABELS[1];
+                        return `<div class="flex items-center justify-between p-2.5 rounded-xl border ${isMe ? 'bg-cyan-950/60 border-cyan-400' : 'bg-[#0d0919] border-purple-900/70'}">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="font-digital font-black text-sm w-7 text-center shrink-0">${medal}</span>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-100 truncate">${escapeHtml(row.display_name)} ${isMe ? '<span class="text-[10px] text-cyan-300">(你)</span>' : ''}</div>
+                                    <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold border ${tInfo.badge}">${tInfo.name}</span>
+                                </div>
+                            </div>
+                            <div class="font-digital font-black text-sm text-amber-300 shrink-0">通關第 ${row.thunder_best_wave} 波</div>
+                        </div>`;
+                    }).join('');
+                }
             }
 
             function bindEvents() {
                 let authMode = 'login';
-                const tabLogin = document.getElementById('tab-login');
-                const tabRegister = document.getElementById('tab-register');
-                const fieldName = document.getElementById('field-display-name');
-                const submitBtn = document.getElementById('auth-submit-btn');
-                const errBox = document.getElementById('auth-error');
-
-                const switchTab = (mode) => {
-                    authMode = mode;
-                    errBox.classList.add('hidden');
-                    if (mode === 'login') {
-                        tabLogin.className = 'py-1.5 rounded-lg text-xs font-black bg-purple-700 text-white';
-                        tabRegister.className = 'py-1.5 rounded-lg text-xs font-bold text-purple-300';
-                        fieldName.classList.add('hidden');
-                        submitBtn.textContent = '立即登入進入大廳';
-                    } else {
-                        tabRegister.className = 'py-1.5 rounded-lg text-xs font-black bg-emerald-600 text-white';
-                        tabLogin.className = 'py-1.5 rounded-lg text-xs font-bold text-purple-300';
-                        fieldName.classList.remove('hidden');
-                        submitBtn.textContent = '註冊帳號並進入大廳';
-                    }
+                const tabLogin = document.getElementById('tab-login'), tabReg = document.getElementById('tab-register');
+                const fieldName = document.getElementById('field-display-name'), submitBtn = document.getElementById('auth-submit-btn'), errBox = document.getElementById('auth-error');
+                const switchAuth = (m) => {
+                    authMode = m; errBox.classList.add('hidden');
+                    tabLogin.className = m === 'login' ? 'py-1.5 rounded-lg text-xs font-black bg-purple-700 text-white' : 'py-1.5 rounded-lg text-xs font-bold text-purple-300';
+                    tabReg.className = m === 'register' ? 'py-1.5 rounded-lg text-xs font-black bg-emerald-600 text-white' : 'py-1.5 rounded-lg text-xs font-bold text-purple-300';
+                    fieldName.classList.toggle('hidden', m === 'login');
+                    submitBtn.textContent = m === 'login' ? '立即登入進入大廳' : '註冊帳號並進入大廳';
                 };
-                tabLogin.addEventListener('click', () => switchTab('login'));
-                tabRegister.addEventListener('click', () => switchTab('register'));
+                tabLogin.addEventListener('click', () => switchAuth('login'));
+                tabReg.addEventListener('click', () => switchAuth('register'));
 
                 document.getElementById('auth-form').addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    errBox.classList.add('hidden');
-                    submitBtn.disabled = true;
-                    const email = document.getElementById('auth-email').value.trim();
-                    const password = document.getElementById('auth-password').value;
+                    e.preventDefault(); errBox.classList.add('hidden'); submitBtn.disabled = true;
+                    const email = document.getElementById('auth-email').value.trim(), password = document.getElementById('auth-password').value;
                     const displayName = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-
                     try {
-                        if (authMode === 'login') {
-                            const { error } = await window.sb.auth.signInWithPassword({ email, password });
-                            if (error) throw error;
-                        } else {
-                            const { error } = await window.sb.auth.signUp({ email, password, options: { data: { display_name: displayName } } });
-                            if (error) throw error;
-                        }
+                        const res = authMode === 'login'
+                            ? await window.sb.auth.signInWithPassword({ email, password })
+                            : await window.sb.auth.signUp({ email, password, options: { data: { display_name: displayName } } });
+                        if (res.error) throw res.error;
                     } catch (err) {
-                        errBox.textContent = err.message || '登入或註冊失敗，請檢查帳號密碼。';
-                        errBox.classList.remove('hidden');
-                    } finally {
-                        submitBtn.disabled = false;
-                    }
+                        errBox.textContent = err.message || '登入或註冊失敗，請檢查帳號密碼。'; errBox.classList.remove('hidden');
+                    } finally { submitBtn.disabled = false; }
                 });
 
-                const consoleModal = document.getElementById('console-modal');
-                const toggleConsole = (open) => { consoleModal.classList.toggle('hidden', !open); consoleModal.classList.toggle('flex', open); };
-                document.getElementById('btn-open-console').addEventListener('click', () => toggleConsole(true));
-                document.getElementById('close-console').addEventListener('click', () => toggleConsole(false));
-                consoleModal.addEventListener('click', (e) => { if (e.target === consoleModal) toggleConsole(false); });
+                const cModal = document.getElementById('console-modal');
+                const toggleC = o => { cModal.classList.toggle('hidden', !o); cModal.classList.toggle('flex', o); };
+                document.getElementById('btn-open-console').addEventListener('click', () => toggleC(true));
+                document.getElementById('close-console').addEventListener('click', () => toggleC(false));
+                cModal.addEventListener('click', e => { if (e.target === cModal) toggleC(false); });
 
                 document.getElementById('btn-save-name').addEventListener('click', async () => {
-                    const newName = document.getElementById('console-new-name').value.trim();
-                    if (!newName) return showToast('名稱不能為空！', 'warn');
-                    const { error } = await window.sb.from('profiles').update({ display_name: newName }).eq('id', currentUser.id);
-                    if (error) showToast('更改名稱失敗：' + error.message, 'warn');
-                    else {
-                        document.getElementById('topbar-username').textContent = newName;
-                        showToast(`✅ 名稱已更新為「${newName}」`, 'jade');
-                    }
+                    const n = document.getElementById('console-new-name').value.trim();
+                    if (!n) return showToast('名稱不能為空！', 'warn');
+                    const { error } = await window.sb.from('profiles').update({ display_name: n }).eq('id', currentUser.id);
+                    if (error) showToast('更改失敗：' + error.message, 'warn');
+                    else { document.getElementById('topbar-username').textContent = n; showToast(`✅ 名稱已更新為「${n}」`, 'jade'); }
                 });
-
                 document.getElementById('btn-save-pass').addEventListener('click', async () => {
-                    const newPass = document.getElementById('console-new-pass').value;
-                    if (newPass.length < 6) return showToast('新密碼至少需要 6 個字元！', 'warn');
-                    const { error } = await window.sb.auth.updateUser({ password: newPass });
-                    if (error) showToast('更改密碼失敗：' + error.message, 'warn');
-                    else { document.getElementById('console-new-pass').value = ''; showToast('🔒 密碼已成功更新！', 'jade'); }
+                    const p = document.getElementById('console-new-pass').value;
+                    if (p.length < 6) return showToast('新密碼至少需要 6 個字元！', 'warn');
+                    const { error } = await window.sb.auth.updateUser({ password: p });
+                    if (error) showToast('更改失敗：' + error.message, 'warn');
+                    else { document.getElementById('console-new-pass').value = ''; showToast('🔒 密碼已更新！', 'jade'); }
                 });
-
                 document.getElementById('btn-logout').addEventListener('click', async () => {
-                    await window.sb.auth.signOut();
-                    toggleConsole(false);
-                    showToast('👋 已安全登出帳號', 'info');
+                    await window.sb.auth.signOut(); toggleC(false); showToast('👋 已安全登出', 'info');
                 });
 
                 const lbModal = document.getElementById('leaderboard-modal');
-                const toggleLB = (open) => { lbModal.classList.toggle('hidden', !open); lbModal.classList.toggle('flex', open); if (open) loadLeaderboard(); };
+                const toggleLB = o => { lbModal.classList.toggle('hidden', !o); lbModal.classList.toggle('flex', o); if (o) loadLeaderboard(); };
                 document.getElementById('btn-open-leaderboard').addEventListener('click', () => toggleLB(true));
                 document.getElementById('close-leaderboard').addEventListener('click', () => toggleLB(false));
                 document.getElementById('btn-refresh-lb').addEventListener('click', loadLeaderboard);
-                lbModal.addEventListener('click', (e) => { if (e.target === lbModal) toggleLB(false); });
+                lbModal.addEventListener('click', e => { if (e.target === lbModal) toggleLB(false); });
+
+                const tabP = document.getElementById('lb-tab-pachinko'), tabT = document.getElementById('lb-tab-thunder');
+                const switchLbTab = (tab) => {
+                    activeLbTab = tab;
+                    tabP.className = tab === 'pachinko' ? 'py-1.5 rounded-lg text-xs font-black bg-purple-700 text-white' : 'py-1.5 rounded-lg text-xs font-bold text-purple-300';
+                    tabT.className = tab === 'thunder' ? 'py-1.5 rounded-lg text-xs font-black bg-cyan-600 text-white' : 'py-1.5 rounded-lg text-xs font-bold text-purple-300';
+                    loadLeaderboard();
+                };
+                tabP.addEventListener('click', () => switchLbTab('pachinko'));
+                tabT.addEventListener('click', () => switchLbTab('thunder'));
             }
 
             async function applySession(session) {
-                const authScreen = document.getElementById('auth-screen');
-                const lobbyScreen = document.getElementById('lobby-screen');
+                const authScreen = document.getElementById('auth-screen'), lobbyScreen = document.getElementById('lobby-screen');
                 if (session && session.user) {
-                    currentUser = session.user;
-                    authScreen.classList.add('hidden');
-                    lobbyScreen.classList.remove('hidden');
+                    currentUser = session.user; authScreen.classList.add('hidden'); lobbyScreen.classList.remove('hidden');
                     await ensureAndLoadProfile(currentUser);
                 } else {
-                    currentUser = null;
-                    currentProfile = null;
-                    lobbyScreen.classList.add('hidden');
-                    authScreen.classList.remove('hidden');
+                    currentUser = null; lobbyScreen.classList.add('hidden'); authScreen.classList.remove('hidden');
                 }
             }
 
             async function initLobby() {
-                renderGames();
-                bindEvents();
+                renderGames(); bindEvents();
                 const { data: { session } } = await window.sb.auth.getSession();
                 await applySession(session);
-                window.sb.auth.onAuthStateChange((_event, session) => applySession(session));
+                window.sb.auth.onAuthStateChange((_e, s) => applySession(s));
             }
-
             document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', initLobby) : initLobby();
         })();
     </script>
