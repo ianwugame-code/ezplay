@@ -3,7 +3,7 @@
  */
 (function () {
     // ================= 1. 請填入你的 Supabase 專案設定 =================
-    const SUPABASE_URL = 'https://vosaknumonwjfapopsql.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://vosaknumonwjfapopsql.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_TGnmLVQECIUbxoYEWghFBg_zxG-2Bz_';
     const INITIAL_CAPITAL = 30000;
 
