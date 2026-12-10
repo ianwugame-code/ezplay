@@ -3,8 +3,8 @@
  */
 (function () {
     // ================= 1. 請填入你的 Supabase 專案設定 =================
-    const SUPABASE_URL = '在這裡貼上你的_PROJECT_URL';
-    const SUPABASE_ANON_KEY = '在這裡貼上你的_ANON_PUBLIC_KEY';
+    const SUPABASE_URL = 'https://vosaknumonwjfapopsql.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_publishable_TGnmLVQECIUbxoYEWghFBg_zxG-2Bz_';
     const INITIAL_CAPITAL = 30000;
 
     if (!window.supabase) {
