@@ -439,6 +439,8 @@
                 authModal.classList.remove('flex');
                 topbar.classList.remove('hidden');
                 topbar.classList.add('flex');
+                // 新增這行：手機版頂部預留空間，避免主控台擋住看板
+                document.body.classList.add('pt-14', 'lg:pt-4');
 
                 await loadUserProfile(currentUser);
 
@@ -450,6 +452,8 @@
                 if (saveTimer) clearInterval(saveTimer);
                 topbar.classList.add('hidden');
                 topbar.classList.remove('flex');
+                // 新增這行：登出後還原頂部間距
+                document.body.classList.remove('pt-14', 'lg:pt-4');
                 authModal.classList.remove('hidden');
                 authModal.classList.add('flex');
             }
